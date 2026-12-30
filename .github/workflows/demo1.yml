@@ -2,7 +2,18 @@ name: Events Demo 1
 on:
   pull_request:
     types: [opened, edited]
+    branches:
+      - main       # main branch
+      - 'dev-*'     # dev-new, dev-this-is-new
+      - 'feat/**'   # feat/new-feature, feat/another-feature, feat/new/this-is-new
   workflow_dispatch:
+  push:
+    branches:
+      - main       # main branch
+      - 'dev-*'     # dev-new, dev-this-is-new
+      - 'feat/**'   # feat/new-feature, feat/another-feature, feat/new/this-is-new
+    paths-ignore:
+      - '.github/workflows/**'   # ignore changes to workflow files
 jobs:
   deploy:
     runs-on: ubuntu-latest
